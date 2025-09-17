@@ -1,103 +1,103 @@
-import Image from "next/image";
+import CarouselOrientation from "./_components/bulletin";
 
-export default function Home() {
+
+export default async function Page() {
+
+  const bulletin = await fetch("http://localhost:3000/api/bulletin");
+  const data = await bulletin.json();
+  const propsData = data as {
+        Title: string;
+        Status: string;
+        Body: string;
+        DatePosted: string;
+        Id: number;
+    }[]
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
-  );
+    <CarouselOrientation bulletinData={propsData}/>
+  )
 }
+
+// export default function Home() {
+//   const data = [
+//     {
+//       "Title": "System Update",
+//       "Status": "Published",
+//       "Body": "We have rolled out a new update to improve performance and security.",
+//       "DatePosted": "2025-07-30T09:00:00Z"
+//     },
+//     {
+//       "Title": "Maintenance Notice",
+//       "Status": "Scheduled",
+//       "Body": "Scheduled maintenance will occur on August 2 from 1:00 AM to 3:00 AM.",
+//       "DatePosted": "2025-07-28T14:30:00Z"
+//     },
+//     {
+//       "Title": "Bug Fixes Deployed",
+//       "Status": "Published",
+//       "Body": "Resolved several issues reported by users in the previous version.",
+//       "DatePosted": "2025-07-25T16:45:00Z"
+//     },
+//     {
+//       "Title": "New Feature: Dark Mode",
+//       "Status": "Published",
+//       "Body": "You can now enable dark mode from the settings page.",
+//       "DatePosted": "2025-07-22T10:15:00Z"
+//     },
+//     {
+//       "Title": "Feedback Requested",
+//       "Status": "Draft",
+//       "Body": "We are gathering user feedback on the latest UI changes.",
+//       "DatePosted": "2025-07-20T08:00:00Z"
+//     },
+//     {
+//       "Title": "Policy Update",
+//       "Status": "Published",
+//       "Body": "Please review the updated privacy policy effective August 1.",
+//       "DatePosted": "2025-07-18T12:30:00Z"
+//     },
+//     {
+//       "Title": "Account Security Tips",
+//       "Status": "Published",
+//       "Body": "Follow these tips to keep your account safe.",
+//       "DatePosted": "2025-07-15T09:00:00Z"
+//     },
+//     {
+//       "Title": "User Survey Results",
+//       "Status": "Published",
+//       "Body": "Thanks for participating! Here's a summary of your feedback.",
+//       "DatePosted": "2025-07-10T15:20:00Z"
+//     },
+//     {
+//       "Title": "Downtime Incident Report",
+//       "Status": "Published",
+//       "Body": "An outage occurred on July 5 due to unexpected load.",
+//       "DatePosted": "2025-07-06T13:45:00Z"
+//     },
+//     {
+//       "Title": "Welcome New Users",
+//       "Status": "Published",
+//       "Body": "We are excited to welcome over 5,000 new users this month!",
+//       "DatePosted": "2025-07-01T11:00:00Z"
+//     }
+//   ]
+
+//   const duplicatedData = [...data, ...data];
+
+//   return (
+//     <div className="vertical-marquee-container">
+//       <div className="vertical-marquee-track">
+//         {duplicatedData.map((item, index) => (
+//           <div
+//             key={`${item.Title}-${index}`}
+//             className="flex flex-col w-full min-h-96 p-4 m-3 border-1 border-t-4 border-gray-500/40 border-t-[#dc3938] rounded-xl backdrop-blur-2xl shadow-2xl"
+//           >
+//             <div className="font-bold text-3xl text-white">{item.Title}</div>
+//             <div className="line-clamp-8 text-gray-200 text-xl">
+//               {item.Body}
+//             </div>
+//           </div>
+//         ))}
+//       </div>
+//     </div>
+//   );
+// }
